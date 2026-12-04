@@ -10,10 +10,34 @@
   "bearing": 0,
   "pitch": 0
  },
- "basemapStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
+ "basemapStyleUrl": "",
  "basemapVisible": true,
  "basemapOpacity": 1,
  "layers": [
+  {
+   "id": "usgs-topo",
+   "name": "USGS Topo (shaded relief)",
+   "type": "xyz",
+   "visible": true,
+   "opacity": 1,
+   "style": {
+    "minZoom": 0,
+    "maxZoom": 24
+   },
+   "source": {
+    "type": "raster",
+    "tiles": [
+     "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"
+    ],
+    "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",
+    "tileSize": 256,
+    "maxzoom": 16,
+    "attribution": "<a href=\"https://www.usgs.gov/the-national-map\">USGS The National Map</a>"
+   },
+   "metadata": {
+    "sourceKind": "xyz-url"
+   }
+  },
   {
    "id": "river",
    "name": "Cache la Poudre River",
@@ -16056,7 +16080,7 @@
   "title": "Up the Poudre",
   "subtitle": "Eight trails from the canyon mouth to Cameron Pass",
   "byline": "Built with GeoLibre",
-  "footer": "Trails, peaks and river \u00a9 <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> (ODbL), basemap by <a href=\"https://openfreemap.org\">OpenFreeMap</a>. Trail lines show what OpenStreetMap has mapped, not official route lengths. Check current conditions with the Canyon Lakes Ranger District before you go.",
+  "footer": "Trails, peaks and river \u00a9 <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a> (ODbL). Shaded-relief basemap from <a href=\"https://www.usgs.gov/the-national-map\">USGS The National Map</a>. Trail lines show what OpenStreetMap has mapped, not official route lengths. Check current conditions with the Canyon Lakes Ranger District before you go.",
   "theme": "light",
   "showMarkers": false,
   "markerColor": "#b85c38",

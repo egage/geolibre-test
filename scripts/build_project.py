@@ -187,12 +187,37 @@ CHAPTERS = [
 ]
 
 
+USGS_TOPO_URL = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}"
+
+
+def terrain_basemap():
+    """USGS Topo raster tiles: shaded relief, contours, and labels. Public domain."""
+    return {
+        "id": "usgs-topo",
+        "name": "USGS Topo (shaded relief)",
+        "type": "xyz",
+        "visible": True,
+        "opacity": 1,
+        "style": {"minZoom": 0, "maxZoom": 24},
+        "source": {
+            "type": "raster",
+            "tiles": [USGS_TOPO_URL],
+            "url": USGS_TOPO_URL,
+            "tileSize": 256,
+            "maxzoom": 16,
+            "attribution": "<a href=\"https://www.usgs.gov/the-national-map\">USGS The National Map</a>",
+        },
+        "metadata": {"sourceKind": "xyz-url"},
+    }
+
+
 def main():
     trails = load("trails.geojson")["features"]
     peaks = load("peaks.geojson")["features"]
     river = load("river.geojson")["features"]
 
     layers = [
+        terrain_basemap(),
         layer("river", "Cache la Poudre River", river,
               {"strokeColor": RIVER_BLUE, "strokeWidth": 3, "strokeOpacity": 0.9},
               labels={"enabled": True, "field": "name", "placement": "line", "size": 12,
@@ -244,7 +269,8 @@ def main():
         "version": "0.2.0",
         "name": "Poudre Canyon Trails",
         "mapView": {"center": [-105.56, 40.615], "zoom": 9.7, "bearing": 0, "pitch": 0},
-        "basemapStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
+        # The USGS raster layer is the basemap; a blank style sits under it.
+        "basemapStyleUrl": "",
         "basemapVisible": True,
         "basemapOpacity": 1,
         "layers": layers,
@@ -259,8 +285,8 @@ def main():
             "byline": "Built with GeoLibre",
             "footer": (
                 "Trails, peaks and river © <a href=\"https://www.openstreetmap.org/copyright\">"
-                "OpenStreetMap contributors</a> (ODbL), basemap by "
-                "<a href=\"https://openfreemap.org\">OpenFreeMap</a>. Trail lines show what "
+                "OpenStreetMap contributors</a> (ODbL). Shaded-relief basemap from "
+                "<a href=\"https://www.usgs.gov/the-national-map\">USGS The National Map</a>. Trail lines show what "
                 "OpenStreetMap has mapped, not official route lengths. Check current conditions "
                 "with the Canyon Lakes Ranger District before you go."
             ),

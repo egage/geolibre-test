@@ -24,7 +24,7 @@ Zimmerman Lake below Cameron Pass, built with [GeoLibre](https://geolibre.app).
 - `docs/index.html`: the standalone story page, exported with GeoLibre's **Export HTML**.
   To publish it, turn on GitHub Pages for this repository (Settings → Pages → Deploy from a
   branch, pick the branch and the `/docs` folder). The page loads MapLibre and scrollama from unpkg.com and
-  the basemap from OpenFreeMap, so it needs an internet connection.
+  the basemap tiles from USGS, so it needs an internet connection.
 - `data/`: the trails, peaks and river as GeoJSON, usable in any GIS.
 - `scripts/`: rebuilds everything from OpenStreetMap.
 
@@ -50,6 +50,10 @@ open the project in GeoLibre and use **Export HTML** in the Story map panel to r
   `scripts/extract_osm.py`. The "miles mapped in OSM" figure in each trail's popup is the
   length of those ways. It is not an official route length.
 - Peak elevations are OpenStreetMap's.
+- The basemap is the USGS National Map's USGS Topo tiles: shaded relief, contours in feet,
+  and labels. They are public domain. It is a raster layer at the bottom of the project
+  (`usgs-topo`), with GeoLibre's vector basemap left blank, so the exported page keeps it.
+  USGS serves these tiles to zoom 16; closer than that they are enlarged.
 - The chapter text is a draft. Check facts and current trail conditions against the
   Canyon Lakes Ranger District (Roosevelt National Forest) before publishing. Fire and flood
   closures in this canyon change from year to year.
